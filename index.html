@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+    <script type="text/javascript">
+      google.charts.load('current', {
+        'packages':['geochart'],
+      });
+      google.charts.setOnLoadCallback(drawRegionsMap);
+
+      function drawRegionsMap() {
+        var data = google.visualization.arrayToDataTable([
+          ['Country', 'Representatives'],
+          
+          // --- EUROPE ---
+          ['Turkey', 'Goksu Bozdereli Berikol'],
+          ['United Kingdom', 'Mark Ragoo, Constantin Jabarin, Tom Hughes'],
+          ['Sweden', 'Lisa Kurland'],
+          ['Poland', 'Grzegorz Waligora'],
+
+          // --- ASIA / MIDDLE EAST ---
+          ['India', 'Rajadurai Meenakshisundaram, Sree Sowjanya Patibandia'],
+          ['United Arab Emirates', 'Ashok Sankaranarayanan (Dubai)'], 
+
+          // --- NORTH AMERICA ---
+          ['Canada', 'Kendall Ho, Brian Holroyd'],
+
+          // --- OCEANIA ---
+          ['Australia', 'Ahmad Hassan, Hamad Akhlaghi']
+        ]);
+
+        var options = {
+          colorAxis: {colors: ['#005cbf', '#005cbf']}, // Single color for all reps
+          backgroundColor: '#ffffff', // White background for clean look
+          datalessRegionColor: '#f0f0f0', // Light gray for non-member countries
+          defaultColor: '#005cbf', // IFEM Blue-ish tone
+          showTooltip: true,       // Show names on hover
+          legend: 'none',          // Hide color legend
+        };
+
+        var chart = new google.visualization.GeoChart(document.getElementById('regions_div'));
+
+        chart.draw(data, options);
+      }
+    </script>
+    <style>
+      /* Simple reset and full container style */
+      body { margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+      #regions_div { width: 100%; height: 600px; }
+    </style>
+  </head>
+  <body>
+    <div id="regions_div"></div>
+  </body>
+</html>
